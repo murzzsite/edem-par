@@ -116,6 +116,7 @@ footer{padding:40px var(--px) 110px;font-size:15px;color:var(--soft);display:gri
 }
 @media(max-width:560px){
   body{font-size:18px}
+  h1{font-size:36px}.lead{font-size:18px;margin:14px 0 20px}.hero{padding-top:12px}.hero section{padding-bottom:40px}
   .brand{font-size:18px}.top__tel{font-size:15px}
   .acts .btn{width:100%}
   .pairs button{grid-template-columns:1fr;gap:4px}

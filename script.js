@@ -36,9 +36,9 @@ const TG_LINK = 'https://t.me/edemsparmoscow';
     };
     const reset = () => {
       if (box.clientWidth === W) return;
-      W = box.clientWidth; g = fit(cv); mist(.86);
+      W = box.clientWidth; g = fit(cv); mist(reduce ? .62 : .82);
       if (reduce) { // без анимации: сразу приоткрытое окошко
-        for (let t = 0; t <= 1; t += .04) wipe(g.w * (.3 + .5 * t), g.h * (.55 - .2 * Math.sin(t * 3.14)));
+        for (const row of [.3, .46, .62]) { last = null; for (let t = 0; t <= 1; t += .04) wipe(g.w * (.25 + .6 * t), g.h * (row - .06 * Math.sin(t * 3.14))); }
         last = null;
       }
     };
