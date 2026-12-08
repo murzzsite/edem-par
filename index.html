@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Эдемский пар»: спа-салон «Живой пар» в Москве, Марьино</title>
+<meta name="description" content="Мягкий ионизированный пар 30-42 °C и тренажёр «Синусоида». Спа-салон «Эдемский пар», Москва, Батайский проезд, 53. Первое посещение со скидкой, онлайн-запись.">
+<link rel="canonical" href="https://murzzsite.github.io/edem-par/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Эдемский пар">
+<meta property="og:url" content="https://murzzsite.github.io/edem-par/">
+<meta property="og:title" content="Час в мягком паре посреди Москвы">
+<meta property="og:description" content="«Живой пар» 30-42 °C и «Синусоида». Первое посещение со скидкой.">
+<meta property="og:image" content="https://murzzsite.github.io/edem-par/img/og.jpg">
+<meta property="og:image:alt" content="Отдых в мягком паре">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DaySpa","name":"Эдемский пар","url":"https://murzzsite.github.io/edem-par/","telephone":"+7-925-393-36-25","image":"https://murzzsite.github.io/edem-par/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Москва","streetAddress":"Батайский проезд, 53","addressCountry":"RU"},"sameAs":["https://vk.ru/jivoypar","https://t.me/jivoypar","https://jivoypar.moscow"]}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z' fill='%231d6f6a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Onest:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start">Эдемский пар</a>
+  <nav aria-label="Разделы"><a href="#hour">Ваш час</a><a href="#degrees">Температура</a><a href="#prices">Цены</a><a href="#salon">Салон</a></nav>
+  <a class="top__tel" href="tel:+79253933625">8 (925) 393-36-25</a>
+</header>
+
+<main id="start">
+<section class="hero">
+  <div class="hero__text">
+    <h1>Один час в мягком паре посреди Москвы</h1>
+    <p class="lead">Отдохнуть, расслабиться и зарядиться энергией: сауна «Живой пар» и тренажёр «Синусоида» на Батайском проезде, 53, метро Марьино.</p>
+    <div class="acts">
+      <a class="btn" href="https://dkd.su/1711972/s/24016092" target="_blank" rel="noopener" data-magnetic>Записаться со скидкой 30%</a>
+      <a class="btn btn--line" href="#form">Задать вопрос</a>
+    </div>
+    <p class="note">К первому посещению со скидкой дарим подарок на выбор.</p>
+  </div>
+  <figure class="glass" id="glass">
+    <img src="img/rest.jpg" width="896" height="595" alt="Гостья в белом халате отдыхает в тёплой деревянной кабине среди мягкого пара">
+    <canvas id="fog" aria-hidden="true"></canvas>
+    <figcaption>Проведите по запотевшему стеклу</figcaption>
+  </figure>
+</section>
+
+<section class="why">
+  <h2>Выходные прошли, а сил всё ещё мало?</h2>
+  <p class="why__intro">Коснитесь строки: чего просит тело и как мы обычно отвечаем.</p>
+  <ul class="pairs" id="pairs">
+    <li><button type="button" aria-pressed="false"><b>Устал: отдохни.</b><span>Выпей ещё чашку кофе и продолжай работать.</span></button></li>
+    <li><button type="button" aria-pressed="false"><b>Замёрз: согрейся.</b><span>Потерплю, сейчас есть дела поважнее.</span></button></li>
+    <li><button type="button" aria-pressed="false"><b>Долго сидел: подвигайся.</b><span>Зато столько дел переделал!</span></button></li>
+    <li><button type="button" aria-pressed="false"><b>Напряжение: расслабься.</b><span>Держи эмоции в себе.</span></button></li>
+    <li><button type="button" aria-pressed="false"><b>Пора позаботиться о себе.</b><span>Обязательно, но когда-нибудь потом…</span></button></li>
+  </ul>
+</section>
+
+<section class="hour" id="hour">
+  <div class="hour__pin">
+    <div class="hour__head">
+      <h2>Как проходит ваш час</h2>
+      <div class="clock" aria-hidden="true"><i id="clockBar"></i></div>
+    </div>
+    <canvas id="steam" aria-hidden="true"></canvas>
+    <ol class="stages" id="stages">
+      <li class="on"><span>10 минут</span><h3>Знакомство</h3><p>Консультант расскажет, как всё устроено. Простыни, тапочки, бельё и большие полотенца уже ждут вас.</p></li>
+      <li><span>15-20 минут</span><h3>Облако пара</h3><p>Паровая кабина, 38-42 °C, пар с отрицательно заряженными ионами. Всё, что нужно: сидеть, расслабляться и дышать.</p></li>
+      <li><span>10 минут</span><h3>Чай и тишина</h3><p>Кожа высыхает сама, вытираться не нужно. Травяной чай и разговор по душам.</p></li>
+      <li><span>15 минут</span><h3>«Синусоида»</h3><p>Мягкие волнообразные колебания: ритм и движение для спины и всего тела, пока вы лежите.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="deg" id="degrees">
+  <div class="deg__copy">
+    <h2>Слово «пар» пугает? Сравните градусы</h2>
+    <p>«Живой пар» это щадящая процедура в мягком облаке, а не классическая парилка. Передвиньте ползунок.</p>
+    <label class="deg__label" for="t">Температура в кабине</label>
+    <input type="range" id="t" min="30" max="100" value="40">
+    <p class="deg__verdict" id="verdict" aria-live="polite"></p>
+  </div>
+  <div class="deg__num" aria-hidden="true"><span id="tNum">40</span><small>°C</small></div>
+  <table class="cmp">
+    <thead><tr><th scope="col"><span class="sr">Что сравниваем</span></th><th scope="col">Баня и сауна</th><th scope="col">«Живой пар»</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Температура</th><td>60-100 °C</td><td>30-42 °C</td></tr>
+      <tr><th scope="row">Сколько длится</th><td>2-3 часа</td><td>15-20 минут в кабине</td></tr>
+      <tr><th scope="row">Что за пар</th><td>обычный водяной</td><td>ионизированный, паро-ионный активатор</td></tr>
+      <tr><th scope="row">С собой</th><td>банные принадлежности</td><td>всё выдаём на месте</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="prices" id="prices">
+  <div class="first">
+    <h2>Первое посещение</h2>
+    <p class="first__sum">3 500 ₽</p>
+    <p>«Живой пар» и «Синусоида», 1 час, цена со скидкой.</p>
+    <a class="btn" href="https://dkd.su/1711972/s/24016092" target="_blank" rel="noopener" data-magnetic>Выбрать время</a>
+  </div>
+  <div class="list">
+    <h3>Разовые посещения</h3>
+    <dl>
+      <div><dt>Сауна «Живой пар», 30 мин</dt><dd>3 000 ₽</dd></div>
+      <div><dt>Тренажёр «Синусоида», 30 мин</dt><dd>2 000 ₽</dd></div>
+      <div><dt>«Живой пар» + «Синусоида», 1 час</dt><dd>4 500 ₽</dd></div>
+      <div><dt>То же для двоих, 1,5 часа</dt><dd>7 000 ₽</dd></div>
+    </dl>
+    <h3>Курсы и абонементы</h3>
+    <dl>
+      <div><dt>Курс из 5 сеансов</dt><dd>17 500 ₽</dd></div>
+      <div><dt>Курс из 5 сеансов для двоих</dt><dd>25 000 ₽</dd></div>
+      <div><dt>Безлимит на декабрь для одного <em>и пригласительный купон для друга</em></dt><dd>35 000 ₽</dd></div>
+      <div><dt>Безлимит на декабрь для двоих <em>и два купона для друзей</em></dt><dd>50 000 ₽</dd></div>
+    </dl>
+    <p class="note">С абонементом выдаём клубную карту с накопительной скидкой. Дети до 12 лет в сопровождении взрослых принимают «Живой пар» без оплаты.</p>
+  </div>
+</section>
+
+<section class="gift">
+  <h2>Выберите свой подарок</h2>
+  <p>Он закрепляется за вами при записи на первое посещение со скидкой.</p>
+  <div class="gifts" id="gifts">
+    <button type="button" data-g="Диагностика опорно-двигательного аппарата">Диагностика опорно-двигательного аппарата с консультацией кинезиолога</button>
+    <button type="button" data-g="Чекап: компьютерная диагностика">Чекап: компьютерная диагностика состояния организма</button>
+    <button type="button" data-g="Сеанс на тренажёре с ПЭМФ-технологией">Сеанс на электромагнитном тренажёре с ПЭМФ-технологией, знакомство с физиокабинетом</button>
+    <button type="button" data-g="Случайный подарок">Случайный подарок-презент</button>
+  </div>
+</section>
+
+<section class="salon" id="salon">
+  <h2>Куда вы придёте</h2>
+  <p>Здесь можно попариться, отдохнуть и душевно пообщаться за чашкой чая. Приходите с родными и друзьями.</p>
+  <div class="shots">
+    <figure class="s1"><img loading="lazy" src="img/entrance.jpg" width="320" height="425" alt="Вход в спа-салон «Эдемский пар» с зелёной вывеской"><figcaption>Вход: Батайский проезд, 53</figcaption></figure>
+    <figure class="s2"><img loading="lazy" src="img/hall.jpg" width="512" height="425" alt="Зал с двумя тренажёрами «Синусоида»"><figcaption>Зал «Синусоиды»</figcaption></figure>
+    <figure class="s3"><img loading="lazy" src="img/cabin.jpg" width="388" height="680" alt="Деревянная паровая кабина «Живой пар»"><figcaption>Паровая кабина</figcaption></figure>
+    <figure class="s4"><img loading="lazy" src="img/sinus.jpg" width="760" height="320" alt="Отдых лёжа на тренажёре «Синусоида»"><figcaption>«Синусоида» в работе</figcaption></figure>
+    <figure class="s5"><img loading="lazy" src="img/hall2.jpg" width="448" height="425" alt="Валики тренажёра «Синусоида» крупным планом"><figcaption>Мягкие валики тренажёра</figcaption></figure>
+    <figure class="s6"><img loading="lazy" src="img/sand.jpg" width="320" height="425" alt="Песочные часы на деревянной стене"><figcaption>Время только для вас</figcaption></figure>
+  </div>
+  <p class="links"><a href="https://t.me/+HBfrF4iRD9ExNWQy" target="_blank" rel="noopener">Отзывы гостей в Telegram</a><a href="https://t.me/edemparmoscow" target="_blank" rel="noopener">Канал салона</a><a href="https://vk.ru/jivoypar" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/jivoypar" target="_blank" rel="noopener">Telegram «Живой пар»</a><a href="https://jivoypar.moscow" target="_blank" rel="noopener">jivoypar.moscow</a></p>
+</section>
+
+<section class="faq">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как подготовиться к сеансу?</summary><p>Примите душ перед визитом, чтобы пар садился на чистую кожу. После сеанса желательно не купаться до следующего утра.</p></details>
+  <details><summary>Что взять с собой?</summary><p>Всё необходимое выдаём на месте: одноразовые простыни, тапочки, бельё и большие полотенца. Купальник или плавки нужны, только если идёте в кабину компанией.</p></details>
+  <details><summary>Есть хронические заболевания или импланты</summary><p>Скажите об этом консультанту до сеанса. Процедуры салона не являются медицинскими; если есть сомнения, посоветуйтесь с лечащим врачом.</p></details>
+  <details><summary>Новая технология, а вдруг мне не подойдёт?</summary><p>Начните с одного визита со скидкой: познакомитесь с кабиной и «Синусоидой», зададите вопросы и решите, продолжать ли. Ощущения у каждого свои.</p></details>
+  <details><summary>Как записаться?</summary><p>Онлайн на <a href="https://dikidi.ru/1711972" target="_blank" rel="noopener">Dikidi</a>, по телефону <a href="tel:+79253933625">8 (925) 393-36-25</a>, в Telegram <a href="https://t.me/edemsparmoscow" target="_blank" rel="noopener">@edemsparmoscow</a> или в WhatsApp по тому же номеру.</p></details>
+</section>
+
+<section class="ask" id="form">
+  <div>
+    <h2>Оставьте номер, и мы перезвоним</h2>
+    <p>Подскажем, с чего начать, и подберём время.</p>
+    <p class="note">Хотите сначала почитать? Гайд «Как вернуть себе энергию» выдаёт наш <a href="https://t.me/trip_wire_super_bot?start=b71364fc4ddf" target="_blank" rel="noopener">бот-консультант в Telegram</a>.</p>
+  </div>
+  <form id="leadForm" novalidate>
+    <label>Как к вам обращаться<input type="text" name="name" autocomplete="name" required></label>
+    <label>Телефон или Telegram<input type="text" name="contact" autocomplete="tel" required placeholder="+7… или @ник"></label>
+    <label>Что интересует
+      <select name="service"><option>Первое посещение со скидкой</option><option>Посещение для двоих</option><option>Курс из 5 сеансов</option><option>Абонемент на месяц</option><option>Пока выбираю, нужен совет</option></select>
+    </label>
+    <label>Подарок
+      <select name="gift" id="giftSel"><option>Выберу позже</option><option>Диагностика опорно-двигательного аппарата</option><option>Чекап: компьютерная диагностика</option><option>Сеанс на тренажёре с ПЭМФ-технологией</option><option>Случайный подарок</option></select>
+    </label>
+    <p class="hint">Есть хронические заболевания или импланты? Скажите об этом консультанту до сеанса. В форме подробности писать не нужно.</p>
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+    <label class="chk"><input type="checkbox" name="consent"><span>Даю согласие на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span></label>
+    <button class="btn" type="submit">Жду звонка</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Спа-салон «Эдемский пар». Москва, Батайский проезд, 53. <a href="tel:+79253933625">8 (925) 393-36-25</a></p>
+  <p>Информация на сайте носит ознакомительный характер. Технология «Живой пар» не является медицинской услугой, не заменяет консультацию специалиста, диагностику или лечение и не гарантирует результат. Возможны противопоказания, перед посещением проконсультируйтесь со специалистом, особенно при хронических заболеваниях.</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a></p>
+</footer>
+
+<script src="motion.js" defer></script>
+<script src="script.js" defer></script>
+<script src="cookie.js" data-ink="#10302d" data-accent="#1d6f6a" defer></script>
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"edem-par",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+</body>
+</html>
