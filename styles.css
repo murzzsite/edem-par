@@ -140,3 +140,4 @@ footer{padding:40px var(--px) 110px;font-size:15px;color:var(--soft);display:gri
 .ask__bot{margin-top:24px}
 .ask__bot a{text-decoration:underline}
 .s3 img{object-position:50% 30%}
+.shots picture{display:flex;flex:1;min-height:0}
