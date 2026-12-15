@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://murzzsite.github.io/edem-par/sitemap.xml
+Sitemap: https://jivoypar.site/sitemap.xml
