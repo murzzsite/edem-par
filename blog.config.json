@@ -1,0 +1,41 @@
+{
+  "siteName": "Эдемский пар",
+  "siteUrl": "https://jivoypar.site",
+  "lang": "ru",
+  "repo": "murzzsite/edem-par",
+  "ref": "GG6EQ59VUK",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Перед визитом",
+  "blogDescription": "Как выбрать программу, записаться и спланировать визит в «Эдемский пар» в Марьино.",
+  "homeTitle": "Перед визитом",
+  "author": {
+    "name": "Эдемский пар",
+    "jobTitle": "Салон в Марьино",
+    "type": "Organization"
+  },
+  "ctaTitle": "Планируете визит вдвоём?",
+  "ctaText": "Откройте раздел цен и попросите подобрать свободное время на двоих.",
+  "ctaButton": "Цены и запись",
+  "ctaUrl": "/#prices",
+  "disclaimer": "",
+  "telegramNotify": false,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html",
+    "/zhivoy-par.html",
+    "/sinusoida.html"
+  ],
+  "indexNowKey": "4438408413e319d1e01b99be76778484",
+  "previewSecret": "92d92e33fbdd4c12",
+  "theme": {
+    "accent": "var(--water)",
+    "surface": "var(--white)",
+    "ink": "var(--ink)",
+    "soft": "var(--soft)",
+    "accent-soft": "#dcecea",
+    "bg": "var(--mist)",
+    "text": "var(--ink)"
+  }
+}
