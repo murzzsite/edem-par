@@ -4,7 +4,8 @@ h1: "Паровая кабина в Марьино: как выбрать пер
 description: "Чем отдельный сеанс «Живого пара» отличается от часовой программы. Что выдают на месте, как записаться и куда прийти в Марьино."
 slug: parovaya-kabina-v-marino-pervyy-vizit
 category: "Планируем визит"
-status: draft
+status: published
+date: 2026-12-28
 notified: false
 ---
 
