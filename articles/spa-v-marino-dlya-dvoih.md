@@ -4,7 +4,8 @@ h1: "СПА для двоих в Марьино: как спланировать
 description: "Сколько времени оставить на визит вдвоём, что входит в программу «Живой пар» и «Синусоида» и о чём спросить при записи."
 slug: spa-v-marino-dlya-dvoih
 category: "Планируем визит"
-status: draft
+status: published
+date: 2026-12-28
 notified: false
 ---
 

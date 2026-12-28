@@ -1,22 +1,19 @@
 {
   "site": "https://jivoypar.site",
   "updated": "2026-12-28",
-  "awaiting": [
-    {
-      "slug": "spa-v-marino-dlya-dvoih",
-      "path": "articles/spa-v-marino-dlya-dvoih.md",
-      "title": "СПА для двоих в Марьино: как спланировать визит",
-      "description": "Сколько времени оставить на визит вдвоём, что входит в программу «Живой пар» и «Синусоида» и о чём спросить при записи.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://jivoypar.site/blog/preview/31ec4a9558d3/spa-v-marino-dlya-dvoih/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [],
   "published": [
     {
       "slug": "parovaya-kabina-v-marino-pervyy-vizit",
       "title": "Паровая кабина в Марьино: как выбрать первый сеанс",
       "url": "https://jivoypar.site/blog/parovaya-kabina-v-marino-pervyy-vizit/",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "spa-v-marino-dlya-dvoih",
+      "title": "СПА для двоих в Марьино: как спланировать визит",
+      "url": "https://jivoypar.site/blog/spa-v-marino-dlya-dvoih/",
       "date": "2026-12-28"
     }
   ]
