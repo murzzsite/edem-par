@@ -1,7 +1,16 @@
 {
   "site": "https://jivoypar.site",
   "updated": "2026-12-30",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "razovyy-vizit-kurs-ili-abonement",
+      "path": "articles/razovyy-vizit-kurs-ili-abonement.md",
+      "title": "Разовый визит, курс или абонемент в «Живой пар» — что выбрать под свой график",
+      "description": "Сравните цены на разовый визит, пять сеансов и месяц в салоне «Эдемский пар» в Марьино. Примеры для одного и двоих. Что спросить при записи в салон.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://jivoypar.site/blog/preview/30ad3e1209e5/razovyy-vizit-kurs-ili-abonement/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
