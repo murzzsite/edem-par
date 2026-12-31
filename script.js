@@ -169,6 +169,27 @@ const TG_LINK = 'https://t.me/edemsparmoscow';
   const form = $('#leadForm');
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    {
+      const fields = e.currentTarget.elements;
+      if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
+      const feedback = document.getElementById('msg');
+      const contactField = fields.contact;
+      const value = contactField.value.trim();
+      const digits = value.replace(/\D/g, '');
+      const phone = /^\+?[\d\s().–—-]+$/.test(value) && digits.length >= 8 && digits.length <= 15
+        && (!/^\+7/.test(value) || digits.length === 11);
+      const handle = /[\p{L}]/u.test(value) && value.length >= 3 && !/^(?:https?:\/\/)?t\.me\/?$/i.test(value);
+      if (!fields.name.value.trim()) {
+        feedback.textContent = 'Укажите, как к вам обращаться.';
+        fields.name.focus();
+        return;
+      }
+      if (!phone && !handle) {
+        feedback.textContent = 'Укажите полный номер телефона или ник в Telegram.';
+        contactField.focus();
+        return;
+      }
+    }
     const btn = $('button[type="submit"]', form), orig = btn.textContent, msg = $('#msg');
     const d = Object.fromEntries(new FormData(form));
     if (d._gotcha) return;
@@ -184,11 +205,16 @@ const TG_LINK = 'https://t.me/edemsparmoscow';
       msg.textContent = 'Заявка отправлена. Скоро свяжемся.'; form.reset();
     } catch (err) {
       console.warn(err);
-      msg.textContent = 'Заявка не ушла автоматически. Позвоните 8 (925) 393-36-25 или ';
+      msg.textContent = 'Не удалось подтвердить отправку. Можно записаться напрямую.';
       const a = document.createElement('a');
       a.href = TG_LINK + '?text=' + encodeURIComponent('Заявка с сайта. Имя: ' + d.name + '. Контакт: ' + d.contact + '. ' + payload.comment);
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'отправьте её в Telegram';
-      msg.append(a, '.');
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Открыть текст в Telegram';
+      const phoneLink = document.createElement('a');
+      phoneLink.style.cssText = 'display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;text-decoration:underline;text-underline-offset:3px';
+      phoneLink.href = 'tel:+79253933625';
+      phoneLink.textContent = 'Позвонить 8 925 393-36-25';
+      a.style.cssText = 'display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;text-decoration:underline;text-underline-offset:3px';
+      msg.append(a, phoneLink);
     } finally { clearTimeout(timer); btn.disabled = false; btn.textContent = orig; }
   });
 })();
