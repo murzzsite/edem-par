@@ -167,11 +167,77 @@ const TG_LINK = 'https://t.me/edemsparmoscow';
   });
 
   const form = $('#leadForm');
+  // No form values in links or storage. The visitor edits and copies the message locally.
+  const direct = form.querySelector('#direct31');
+  const intro = direct.querySelector('span');
+  const introText = intro.textContent;
+  const firstContact = direct.querySelector('a');
+  const startUrl = firstContact.getAttribute('href');
+  const deliveryNote = document.getElementById('msg');
+  function clearDraft() {
+    const draft = direct.querySelector('.contact-draft');
+    if (!draft) return;
+    draft.remove();
+    firstContact.setAttribute('href', startUrl);
+    intro.textContent = introText;
+    deliveryNote.textContent = '';
+  }
+  form.addEventListener('input', e => {
+    if (!direct.contains(e.target)) clearDraft();
+  });
+  form.addEventListener('reset', clearDraft);
+  function showDraft() {
+    const fields = Object.fromEntries(new FormData(form));
+    const box = document.createElement('div');
+    box.className = 'contact-draft';
+    const editor = document.createElement('textarea');
+    editor.setAttribute('aria-label', 'Текст для отправки в Telegram');
+    editor.autocomplete = 'off';
+    editor.rows = 5;
+    editor.value = [
+      'Здравствуйте! Меня зовут ' + fields.name.trim() + '.',
+      'Подскажите, пожалуйста, когда можно записаться в «Живой пар»?',
+      'Интересует: ' + fields.service,
+      fields.gift !== 'Выберу позже' && 'Подарок: ' + fields.gift,
+      'Для связи со мной: ' + fields.contact.trim()
+    ].filter(Boolean).join('\n');
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Скопировать текст';
+    const result = document.createElement('div');
+    result.setAttribute('role','status');
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editor.value);
+        result.textContent = 'Скопировано. Откройте Telegram, вставьте текст и отправьте его.';
+      } catch {
+        editor.focus();
+        editor.select();
+        result.textContent = 'Текст выделен. Выберите «Копировать» и вставьте его в Telegram.';
+      }
+    });
+    editor.addEventListener('input', () => { result.textContent = ''; });
+    box.append(editor, copy, result);
+    const chat = document.createElement('a');
+    chat.href = TG_LINK;
+    chat.target = '_blank';
+    chat.rel = 'noopener noreferrer';
+    chat.textContent = 'Написать в салон в Telegram ↗';
+    box.append(chat);
+    intro.textContent = 'Для записи через Telegram скопируйте сообщение и отправьте его в салон.';
+    intro.after(box);
+    deliveryNote.textContent = 'Не удалось подтвердить отправку. Можно выбрать время в DIKIDI или позвонить в салон.';
+    if (form.contains(document.activeElement) || document.activeElement === document.body) {
+      direct.scrollIntoView({block:'nearest'});
+    }
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     {
       const fields = e.currentTarget.elements;
       if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
+      clearDraft();
       const feedback = document.getElementById('msg');
       const contactField = fields.contact;
       const value = contactField.value.trim();
@@ -202,19 +268,15 @@ const TG_LINK = 'https://t.me/edemsparmoscow';
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)), signal: ctrl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
+      const receipt = await r.json();
+      if (receipt.ok !== true) throw new Error('Unconfirmed delivery');
       msg.textContent = 'Заявка отправлена. Скоро свяжемся.'; form.reset();
-    } catch (err) {
-      console.warn(err);
-      msg.textContent = 'Не удалось подтвердить отправку. Можно записаться напрямую.';
-      const a = document.createElement('a');
-      a.href = TG_LINK + '?text=' + encodeURIComponent('Заявка с сайта. Имя: ' + d.name + '. Контакт: ' + d.contact + '. ' + payload.comment);
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Открыть текст в Telegram';
-      const phoneLink = document.createElement('a');
-      phoneLink.style.cssText = 'display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;text-decoration:underline;text-underline-offset:3px';
-      phoneLink.href = 'tel:+79253933625';
-      phoneLink.textContent = 'Позвонить 8 925 393-36-25';
-      a.style.cssText = 'display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;text-decoration:underline;text-underline-offset:3px';
-      msg.append(a, phoneLink);
-    } finally { clearTimeout(timer); btn.disabled = false; btn.textContent = orig; }
+    } catch {
+      showDraft();
+    } finally {
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
   });
 })();
